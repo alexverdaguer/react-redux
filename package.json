@@ -1,13 +1,13 @@
 {
   "name": "react-redux",
-  "version": "4.4.8",
+  "version": "4.4.9",
   "description": "Official React bindings for Redux",
   "main": "./lib/index.js",
   "scripts": {
-    "build:lib": "babel src --out-dir lib",
-    "build:umd": "cross-env NODE_ENV=development webpack src/index.js dist/react-redux.js",
-    "build:umd:min": "cross-env NODE_ENV=production webpack src/index.js dist/react-redux.min.js",
-    "build": "npm run build:lib && npm run build:umd && npm run build:umd:min && node ./prepublish",
+    "build:lib": "node init && babel src --out-dir lib",
+    "build:umd": "node init && cross-env NODE_ENV=development webpack src/index.js dist/react-redux.js",
+    "build:umd:min": "node init && cross-env NODE_ENV=production webpack src/index.js dist/react-redux.min.js",
+    "build": "node init && npm run build:lib && npm run build:umd && npm run build:umd:min && node ./prepublish",
     "clean": "rimraf lib dist coverage",
     "lint": "eslint src test",
     "prepublish": "npm run clean && npm run build",
