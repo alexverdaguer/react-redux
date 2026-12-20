@@ -6,4 +6,3 @@ lib
 .nyc_output
 coverage
 es
-config.bat
